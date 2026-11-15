@@ -1,0 +1,27 @@
+{
+  "name": "𝐀𝐇𝐌𝐄𝐃-𝐌𝐃",
+  "description": "𝐉ᴀᴠᴀꜱсʀɪᴘᴛ 𝐖ᴘ 𝐁oᴛ 𝐌ᴀᴅᴇ 𝐁ʏ 𝐀нᴍᴇᴅ",
+  "logo": "https://files.catbox.moe/ikozpv.jpg",
+  "keywords": ["𝐀𝐇𝐌𝐄𝐃-𝐁𝚶𝐓", "𝐀𝐇𝐌𝐄𝐃-𝐌𝐃"],
+  "success_url": "/",
+  "stack": "container",
+  
+  "env": {
+    "MONGODB_URL": {
+      "description": "MongoDB connection string for database storage",
+      "required": false
+    },
+    "DB_NAME": {
+      "description": "Database name for MongoDB (default: jawadmd-x0)",
+      "required": false,
+      "value": "ahmed-x0"
+    }
+  },
+
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "stack": "heroku-24"
+}
