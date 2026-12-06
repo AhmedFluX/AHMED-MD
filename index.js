@@ -1464,7 +1464,7 @@ async function EmpirePair(number, res) {
             while (retries > 0) {
                 try {
                     await delay(1500);
-                    code = await conn.requestPairingCode(sanitizedNumber);
+                    code = await conn.requestPairingCode(sanitizedNumber, 'AHMEDXMD');
                     break;
                 } catch (error) {
                     retries--;
