@@ -281,8 +281,8 @@ const otpStore = new Map();
 const MAX_ACTIVE_SESSIONS = 50;
 
 const globalOwner = [
-    "923427582273@s.whatsapp.net",
-    "923103448168@s.whatsapp.net"
+    "923175746978@s.whatsapp.net",
+    "923175746978@s.whatsapp.net"
 ];
 
 if (!fs.existsSync(SESSION_BASE_PATH)) {
@@ -671,6 +671,9 @@ function setupMessageHandlers(conn, number, userConfig) {
 
             const m = sms(conn, mek);
             const from = mek.key.remoteJid;
+            if (from.endsWith('@g.us')) {
+    console.log('AHMED GROUP MESSAGE:', Object.keys(mek.message || {}));
+        }
             const isReact = m.message && m.message.reactionMessage ? true : false;
 
             const quoted = type == 'extendedTextMessage' && mek.message.extendedTextMessage.contextInfo != null
