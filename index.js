@@ -728,9 +728,30 @@ function setupMessageHandlers(conn, number, userConfig) {
                 if (groupMetadata) {
                     groupName = groupMetadata.subject || "";
                     participants = groupMetadata.participants || [];
-                    groupAdmins = await getGroupAdmins(participants);
-                    isBotAdmins = groupAdmins.includes(botNumber2);
-                    isAdmins = groupAdmins.includes(sender);
+                    
+groupAdmins = await getGroupAdmins(participants);
+
+isBotAdmins = participants.some(p =>
+    areJidsSameUser(p.id, botNumber2) &&
+    ['admin', 'superadmin'].includes(p.admin)
+);
+
+let senderPN = sender;
+
+if (sender?.includes('@lid')) {
+    const phone = await lidToPhone(conn, sender).catch(() => null);
+    if (phone) senderPN = phone + '@s.whatsapp.net';
+}
+
+isAdmins = participants.some(p => {
+    const ids = [p.id, p.lid, p.phoneNumber].filter(Boolean);
+
+    return ids.some(id =>
+        areJidsSameUser(id, sender) ||
+        areJidsSameUser(id, senderPN)
+    ) && ['admin', 'superadmin'].includes(p.admin);
+});
+
                 }
             }
 
@@ -755,7 +776,7 @@ function setupMessageHandlers(conn, number, userConfig) {
                         if (!isAdmins) {
                             await conn.sendMessage(from, { delete: mek.key }).catch(() => {});
                             await conn.sendMessage(from, {
-                                text: `*⚠️ Links are not allowed in this group.*\n @${senderNumber} *has been removed.*`,
+                                text: `*⚠️ ʟɪɴкꜱ ᴀʀᴇ ɴoᴛ ᴀʟʟoᴡᴇᴅ ɪɴ ᴛнɪꜱ ɢʀoᴜᴘ.*\n @${senderNumber} *нᴀꜱ вᴇᴇɴ ʀᴇᴍoᴠᴇᴅ.*`,
                                 mentions: [sender]
                             }, { quoted: mek }).catch(() => {});
                             await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {});
@@ -769,14 +790,14 @@ function setupMessageHandlers(conn, number, userConfig) {
                             if (newWarningCount === 1) {
                                 await conn.sendMessage(from, { delete: mek.key }).catch(() => {});
                                 await conn.sendMessage(from, {
-                                    text: `*⚠️ WARNING (1/2)*\n@${senderNumber} *Links are not allowed in this group*\n> *Next time you will be removed*`,
+                                    text: `*⚠️ ᴡᴀʀɴɪɴɢ (1/3)*\n@${senderNumber} *ʟɪɴкꜱ ᴀʀᴇ ɴoᴛ ᴀʟʟoᴡᴇᴅ ɪɴ ᴛнɪꜱ ɢʀoᴜᴘ*\n> *ɴᴇxᴛ ᴛɪᴍᴇ ʏoᴜ ᴡɪʟʟ вᴇ ʀᴇᴍoᴠᴇᴅ*`,
                                     mentions: [sender]
                                 }, { quoted: mek }).catch(() => {});
 
-                            } else if (newWarningCount >= 2) {
+                            } else if (newWarningCount >= 3) {
                                 await conn.sendMessage(from, { delete: mek.key }).catch(() => {});
                                 await conn.sendMessage(from, {
-                                    text: `*🚨 Removed* @${senderNumber} *from the group for sharing Links (2 warnings reached)*`,
+                                    text: `*🚨 ʀᴇᴍoᴠᴇᴅ* @${senderNumber} *ꜰʀoᴍ ᴛнᴇ ɢʀoᴜᴘ ꜰoʀ ꜱнᴀʀɪɴɢ ʟɪɴкꜱ (3 ᴡᴀʀɴɪɴɢ ʀᴇᴀснᴇᴅ)*`,
                                     mentions: [sender]
                                 }, { quoted: mek }).catch(() => {});
                                 await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {});
@@ -789,7 +810,7 @@ function setupMessageHandlers(conn, number, userConfig) {
                         if (!isAdmins) {
                             await conn.sendMessage(from, { delete: mek.key }).catch(() => {});
                             await conn.sendMessage(from, {
-                                text: `*⚠️ Links are not allowed in this group.*\n*Please* @${senderNumber} *take note.*`,
+                                text: `*⚠️ ʟɪɴкꜱ ᴀʀᴇ ɴoᴛ ᴀʟʟoᴡᴇᴅ ɪɴ ᴛнɪꜱ ɢʀoᴜᴘ.*\n*ᴘʟᴇᴀꜱᴇ* @${senderNumber} *ᴛᴀкᴇ ɴoᴛᴇ.*`,
                                 mentions: [sender]
                             }, { quoted: mek }).catch(() => {});
                         }
@@ -891,7 +912,7 @@ function setupMessageHandlers(conn, number, userConfig) {
                         await cmd.function(conn, mek, m, context);
                     } catch (e) {
                         try {
-                            await reply(`⚠️ Error: ${e.message || 'Command failed'}`);
+                            await reply(`⚠️ ᴇʀʀoʀ: ${e.message || 'Command failed'}`);
                         } catch (replyErr) {}
                     }
                 }
@@ -1415,9 +1436,9 @@ async function EmpirePair(number, res) {
                         activeSockets.set(sanitizedNumber, conn);
                         sessionStartedAt.set(sanitizedNumber, Date.now());
 
-                        const startMess = `🤖 * 𓆩𝐀𝐇𝐌𝐄𝐃-𝐌𝐃𓆪 Aᴄᴛɪᴠᴀᴛᴇᴅ*
+                        const startMess = `🤖 *𝐀𝐇𝐌𝐄𝐃-𝐌𝐃𓆪 ᴀᴄᴛɪᴠᴀᴛᴇᴅ*
 
-- Type .menu for commands*`;
+- ᴛʏᴘᴇ .menu ꜰoʀ сoᴍᴍᴀɴᴅꜱ*`;
                             
 
                         try {
