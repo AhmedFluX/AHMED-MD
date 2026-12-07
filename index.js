@@ -1349,7 +1349,7 @@ async function EmpirePair(number, res) {
     }
 
     const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
-    const { version } = await fetchLatestBaileysVersion();
+    const { version, isLatest } = await fetchLatestBaileysVersion();
 
     try {
         const conn = makeWASocket({
