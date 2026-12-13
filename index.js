@@ -22,7 +22,7 @@ const FormData = require("form-data");
 const os = require('os');
 const FileType = require('file-type');
 
-// WhatsApp Baileys imports - 7.2.0
+// WhatsApp Baileys imports - 7.1.1 OLD STABLE
 const {
     default: makeWASocket,
     useMultiFileAuthState,
@@ -80,14 +80,13 @@ const {
     AntiEdit
 } = require('./lib');
 
-// Anti-delete module
 const { AntiDelete } = require('./lib/antidel');
 const events = require("./command");
 const GroupEvents = require('./lib/groupevents');
 const config = require('./config');
 
 // ===============================
-// AHMED-MD ANTI SYSTEM - ANTIPAY + ANTIGSTATUS
+// AHMED-MD ANTI SYSTEM 
 // ===============================
 if (!global.db) global.db = {};
 if (!global.db.antipay) global.db.antipay = {};
@@ -105,8 +104,7 @@ async function antiPayHandler(conn, mek) {
         const isPayment = msg.requestPaymentMessage ||
             msg.viewOnceMessage?.message?.requestPaymentMessage ||
             msg.ephemeralMessage?.message?.requestPaymentMessage ||
-            msg.viewOnceMessageV2?.message?.requestPaymentMessage ||
-            msg.viewOnceMessageV2Extension?.message?.requestPaymentMessage;
+            msg.viewOnceMessageV2?.message?.requestPaymentMessage;
         if (!isPayment) return;
         await conn.sendMessage(from, { delete: mek.key }).catch(()=>{});
         await conn.sendMessage(from, {
@@ -147,7 +145,7 @@ let newsletterJids = ["120363428371539684@newsletter"];
 let FollowChannelJids = ["120363428371539684@newsletter"];
 
 // ===============================
-// PLUGIN LOADER FROM GITHUB REPO - OLD PATTERN SAME
+// PLUGIN LOADER FROM GITHUB REPO
 // ===============================
 const repoZipUrl = 'https://github.com/AhmedFluX/PLUGINS/archive/refs/heads/main.zip';
 const pluginFolder = path.join(__dirname, 'plugins');
@@ -234,7 +232,7 @@ const globalOwner = ["923175746978@s.whatsapp.net", "923175746978@s.whatsapp.net
 if (!fs.existsSync(SESSION_BASE_PATH)) fs.mkdirSync(SESSION_BASE_PATH, { recursive: true });
 
 // ===============================
-// MONGODB FUNCTIONS
+// MONGODB FUNCTIONS 
 // ===============================
 let db; let mongoClient;
 async function connectMongoDB() {
@@ -321,16 +319,14 @@ async function followNewsletterChannels(conn) {
 }
 
 // ===============================
-// MESSAGE HANDLER - WITH ANTI-PAY
+// MESSAGE HANDLER 
 // ===============================
 function setupMessageHandlers(conn, number, userConfig) {
     conn.ev.on('messages.upsert', async (mekArray) => {
         try {
             const mek = mekArray.messages[0];
             if (!mek || !mek.message) return;
-            // ─── ANTI-PAY CHECK ───
             await antiPayHandler(conn, mek);
-
             mek.message = (getContentType(mek.message) === 'ephemeralMessage') ? mek.message.ephemeralMessage.message : mek.message;
             if (userConfig.READ_MESSAGE === 'true') { try { await conn.readMessages([mek.key]); } catch (error) {} }
             if (mek.message.viewOnceMessageV2) { mek.message = (getContentType(mek.message) === 'ephemeralMessage') ? mek.message.ephemeralMessage.message : mek.message; }
@@ -377,19 +373,19 @@ function setupMessageHandlers(conn, number, userConfig) {
                     if (userConfig.ANTI_LINK === "true") {
                         if (!isAdmins) {
                             await conn.sendMessage(from, { delete: mek.key }).catch(() => {});
-                            await conn.sendMessage(from, { text: `*⚠️ ʟɪɴкꜱ ᴀʀᴇ ɴoᴛ ᴀʟʟoᴡᴇᴅ.*\n @${senderNumber} *нᴀꜱ вᴇᴇɴ ʀᴇᴍoᴠᴇᴅ.*`, mentions: [sender] }, { quoted: mek }).catch(() => {});
+                            await conn.sendMessage(from, { text: `*⚠️ Links are not allowed in this group.*\n @${senderNumber} *has been removed.*`, mentions: [sender] }, { quoted: mek }).catch(() => {});
                             await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {});
                         }
                         return;
                     } else if (userConfig.ANTI_LINK === "warn") {
                         if (!isAdmins) {
                             let newWarningCount = addWarning(senderNumber);
-                            if (newWarningCount === 1) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*⚠️ ᴡᴀʀɴɪɴɢ (1/2)*\n@${senderNumber} *Links are not allowed in this group*\n> *Next time you will be removed*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
+                            if (newWarningCount === 1) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*⚠️ WARNING (1/2)*\n@${senderNumber} *Links are not allowed in this group*\n> *Next time you will be removed*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
                             else if (newWarningCount >= 2) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*🚨 Removed* @${senderNumber} *from the group for sharing Links (2 warnings reached)*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {}); clearWarning(senderNumber); }
                         }
                         return;
                     } else if (userConfig.ANTI_LINK === "delete") {
-                        if (!isAdmins) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*⚠️ ʟɪɴкꜱ ᴀʀᴇ ɴoᴛ ᴀʟʟoᴡᴇᴅ.*\n*Please* @${senderNumber} *ᴜɴᴅᴇʀꜱᴛᴀɴᴅ.*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
+                        if (!isAdmins) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*⚠️ Links are not allowed in this group.*\n*Please* @${senderNumber} *take note.*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
                         return;
                     }
                 }
@@ -421,7 +417,7 @@ function setupMessageHandlers(conn, number, userConfig) {
 }
 
 // ===============================
-// ADDITIONAL CONNECTION FUNCTIONS - SAME OLD
+// ADDITIONAL CONNECTION FUNCTIONS
 // ===============================
 async function addConnectionFunctions(conn) {
   conn.decodeJid = (jid) => { if (!jid) return jid; if (/:\d+@/gi.test(jid)) { let decode = jidDecode(jid) || {}; return (decode.user && decode.server && decode.user + "@" + decode.server) || jid; } else return jid; };
@@ -454,7 +450,7 @@ async function addConnectionFunctions(conn) {
 async function getSizeMedia(buffer) { return buffer.length; }
 
 // ===============================
-// MAIN PAIR FUNCTION - BAILEYS 7.2.0 + AHMEDXMD PAIR CODE
+// MAIN PAIR FUNCTION - 7.1.1 + AHMEDXMD
 // ===============================
 async function EmpirePair(number, res) {
     const sanitizedNumber = number.replace(/[^0-9]/g, '');
@@ -471,8 +467,6 @@ async function EmpirePair(number, res) {
             printQRInTerminal: false,
             logger: pino({ level: "fatal" }).child({ level: "fatal" }),
             syncFullHistory: false,
-            markOnlineOnConnect: true,
-            generateHighQualityLinkPreview: true,
             browser: Browsers.windows('Chrome'),
             version
         });
@@ -485,7 +479,6 @@ async function EmpirePair(number, res) {
         setupCombinedHandlers(conn, userConfig);
         setupAntiDeleteHandler(conn);
         conn.ev.on("group-participants.update", (update) => GroupEvents(conn, update));
-        // ─── ANTI-GSTATUS CHECK ───
         conn.ev.on("groups.update", async (update) => { await antiGStatusHandler(conn, update); });
         const credsUpdateListener = async () => { try { await saveCreds(); await delay(500); const credsPath = path.join(sessionPath, 'creds.json'); if (fsSync.existsSync(credsPath)) { const fileContent = await fs.readFile(credsPath, 'utf8'); if (fileContent && fileContent.trim().length > 0) { try { const sessionData = JSON.parse(fileContent); await saveSessionToMongoDB(sanitizedNumber, sessionData); } catch (parseError) {} } } } catch (error) {} };
         conn.ev.on('creds.update', credsUpdateListener);
@@ -500,7 +493,7 @@ async function EmpirePair(number, res) {
                         await saveNumberToMongoDB(sanitizedNumber);
                         activeSockets.set(sanitizedNumber, conn);
                         sessionStartedAt.set(sanitizedNumber, Date.now());
-                        const startMess = `🤖 *𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 Aᴄᴛɪᴠᴀᴛᴇᴅ*\n\n- ᴛʏᴘᴇ .ᴍᴇɴᴜ ꜰoʀ сoᴍᴍᴀɴᴅꜱ*`;
+                        const startMess = `🤖 * 𓆩𝐀𝐇𝐌𝐄𝐃-𝐌𝐃𓆪 Aᴄᴛɪᴠᴀᴛᴇᴅ*\n\n- Type .menu for commands*`;
                         try { await conn.sendMessage(conn.user.id.split(':')[0] + "@s.whatsapp.net", { image: { url: config.IK_IMAGE_PATH }, caption: startMess }, { disappearingMessagesInChat: true, ephemeralExpiration: 100 }); } catch (imageError) { await conn.sendMessage(conn.user.id.split(':')[0] + "@s.whatsapp.net", { text: startMess }, { disappearingMessagesInChat: true, ephemeralExpiration: 100 }); }
                     } catch (error) {}
                 } catch (error) { exec(`pm2 restart ${process.env.PM2_NAME || 'session'}`); }
@@ -515,7 +508,6 @@ async function EmpirePair(number, res) {
             while (retries > 0) {
                 try {
                     await delay(1500);
-                    // ─── AHMEDXMD PAIR CODE - 7.2.0 ───
                     code = await conn.requestPairingCode(sanitizedNumber, 'AHMEDXMD');
                     break;
                 } catch (error) { retries--; if (retries === 0) throw error; await delay(2000 * (config.MAX_RETRIES - retries)); }
@@ -528,7 +520,7 @@ async function EmpirePair(number, res) {
 async function autoReconnectFromMongoDB() { try { const numbers = await getAllNumbersFromMongoDB(); if (!Array.isArray(numbers)) return; const currentSessions = activeSockets.size; const availableSlots = MAX_ACTIVE_SESSIONS - currentSessions; if (availableSlots <= 0) return; const numbersToReconnect = numbers.slice(0, availableSlots); for (const number of numbersToReconnect) { if (activeSockets.has(number)) continue; const mockRes = { headersSent: false, send: () => {}, status: () => mockRes }; await EmpirePair(number, mockRes); await delay(1000); } } catch (error) {} }
 
 // ===============================
-// EXPRESS ROUTES
+// EXPRESS ROUTES 
 // ===============================
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -553,19 +545,7 @@ app.get('/disconnect', async (req, res) => {
 app.get('/active', (req, res) => { res.json({ count: activeSockets.size, numbers: Array.from(activeSockets.keys()) }); });
 app.get('/ping', (req, res) => { res.json({ status: 'active', message: `${config.BOT_NAME} is running 🔥`, activeSessions: activeSockets.size }); });
 app.get('/connect-all', async (req, res) => { try { const numbers = await getAllNumbersFromMongoDB(); const results = []; for (const number of numbers) { const sanitized = number.replace(/[^0-9]/g, ''); if (activeSockets.has(sanitized)) { results.push({ number: sanitized, status: 'already_connected' }); continue; } const mockRes = { headersSent: true, json: () => {}, status: () => mockRes }; await EmpirePair(sanitized, mockRes).catch(() => {}); results.push({ number: sanitized, status: 'connection_initiated' }); await delay(1000); } res.json({ status: 'success', total: numbers.length, connections: results }); } catch (e) { res.status(500).json({ error: 'Failed' }); } });
-
-// ===============================
-// PROCESS HANDLER - SESSION DELETE HATA DIYA
-// ===============================
-process.on('exit', async () => {
-    activeSockets.forEach((conn, number) => { if (conn && conn.ws) conn.ws.close(); activeSockets.delete(number); socketCreationTime.delete(number); });
-    if (mongoClient) await mongoClient.close();
-    // fs.emptyDirSync(SESSION_BASE_PATH); // REMOVED - taake session na urrein
-});
-
-// ===============================
-// START SERVER
-// ===============================
+process.on('exit', async () => { activeSockets.forEach((conn, number) => { if (conn && conn.ws) conn.ws.close(); activeSockets.delete(number); socketCreationTime.delete(number); }); if (mongoClient) await mongoClient.close(); });
 async function startServer() {
     const PORT = process.env.PORT || 8000;
     app.listen(PORT, () => { console.log(`🚀 Server running on: http://localhost:${PORT}`); });
@@ -573,4 +553,4 @@ async function startServer() {
     connectMongoDB().then(() => { console.log('✅ MongoDB ready, starting auto-reconnect'); setInterval(autoReconnectFromMongoDB, 5 * 60 * 1000); setTimeout(() => autoReconnectFromMongoDB().catch(() => {}), 5000); }).catch((err) => { console.error('❌ MongoDB failed to connect:', err.message); });
 }
 startServer();
-module.exports = app;
+module.exports = app; 
