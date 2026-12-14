@@ -373,19 +373,60 @@ function setupMessageHandlers(conn, number, userConfig) {
                     if (userConfig.ANTI_LINK === "true") {
                         if (!isAdmins) {
                             await conn.sendMessage(from, { delete: mek.key }).catch(() => {});
-                            await conn.sendMessage(from, { text: `*⚠️ Links are not allowed in this group.*\n @${senderNumber} *has been removed.*`, mentions: [sender] }, { quoted: mek }).catch(() => {});
+                            await conn.sendMessage(from, { text: `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃ ⚠️ ʟɪɴᴋs ᴀʀᴇ ɴᴏᴛ ᴀʟʟᴏᴡᴇᴅ!
+┃
+┃ 👤 @${senderNumber}
+┃ ❌ ʜᴀs ʙᴇᴇɴ ʀᴇᴍᴏᴠᴇᴅ.
+╰━━━━━━━━━━━━━━━━━━━━╯
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`, mentions: [sender] }, { quoted: mek }).catch(() => {});
                             await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {});
                         }
                         return;
                     } else if (userConfig.ANTI_LINK === "warn") {
                         if (!isAdmins) {
                             let newWarningCount = addWarning(senderNumber);
-                            if (newWarningCount === 1) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*⚠️ WARNING (1/2)*\n@${senderNumber} *Links are not allowed in this group*\n> *Next time you will be removed*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
-                            else if (newWarningCount >= 2) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*🚨 Removed* @${senderNumber} *from the group for sharing Links (2 warnings reached)*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {}); clearWarning(senderNumber); }
+                            if (newWarningCount === 1) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  ⚠️ ᴡᴀʀɴɪɴɢ (1/2)
+┃
+┃  👤 @${senderNumber}
+┃
+┃  🚫 ʟɪɴᴋs ᴀʀᴇ ɴᴏᴛ ᴀʟʟᴏᴡᴇᴅ
+┃     ɪɴ ᴛʜɪs ɢʀᴏᴜᴘ.
+┃
+┃  ⚡ ɴᴇxᴛ ᴛɪᴍᴇ ʏᴏᴜ ᴡɪʟʟ
+┃     ʙᴇ ʀᴇᴍᴏᴠᴇᴅ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
+                            else if (newWarningCount >= 2) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  🚨 ᴍᴇᴍʙᴇʀ ʀᴇᴍᴏᴠᴇᴅ!
+┃
+┃  👤 @${senderNumber}
+┃
+┃  ⚠️ ʀᴇᴍᴏᴠᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ɢʀᴏᴜᴘ
+┃     ꜰᴏʀ sʜᴀʀɪɴɢ ʟɪɴᴋs.
+┃
+┃  ❌ ᴡᴀʀɴɪɴɢ ʟɪᴍɪᴛ (2/2) ʀᴇᴀᴄʜᴇᴅ.
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`, mentions: [sender] }, { quoted: mek }).catch(() => {}); await conn.groupParticipantsUpdate(from, [sender], 'remove').catch(() => {}); clearWarning(senderNumber); }
                         }
                         return;
                     } else if (userConfig.ANTI_LINK === "delete") {
-                        if (!isAdmins) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `*⚠️ Links are not allowed in this group.*\n*Please* @${senderNumber} *take note.*`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
+                        if (!isAdmins) { await conn.sendMessage(from, { delete: mek.key }).catch(() => {}); await conn.sendMessage(from, { text: `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  ⚠️ ʟɪɴᴋs ᴀʀᴇ ɴᴏᴛ ᴀʟʟᴏᴡᴇᴅ
+┃     ɪɴ ᴛʜɪs ɢʀᴏᴜᴘ!
+┃
+┃  👤 @${senderNumber}
+┃
+┃  💬 ᴘʟᴇᴀsᴇ ᴛᴀᴋᴇ ɴᴏᴛᴇ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`, mentions: [sender] }, { quoted: mek }).catch(() => {}); }
                         return;
                     }
                 }
@@ -493,7 +534,17 @@ async function EmpirePair(number, res) {
                         await saveNumberToMongoDB(sanitizedNumber);
                         activeSockets.set(sanitizedNumber, conn);
                         sessionStartedAt.set(sanitizedNumber, Date.now());
-                        const startMess = `🤖 * 𓆩𝐀𝐇𝐌𝐄𝐃-𝐌𝐃𓆪 Aᴄᴛɪᴠᴀᴛᴇᴅ*\n\n- Type .menu for commands*`;
+                        const startMess = `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  🤖 ᴀʜᴍᴇᴅ-ᴍᴅ ᴀᴄᴛɪᴠᴀᴛᴇᴅ!
+┃
+┃  ✨ ʙᴏᴛ ɪs ɴᴏᴡ ᴏɴʟɪɴᴇ.
+┃
+┃  💎 ᴛʏᴘᴇ .menu ꜰᴏʀ ᴄᴏᴍᴍᴀɴᴅs.
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`;
                         try { await conn.sendMessage(conn.user.id.split(':')[0] + "@s.whatsapp.net", { image: { url: config.IK_IMAGE_PATH }, caption: startMess }, { disappearingMessagesInChat: true, ephemeralExpiration: 100 }); } catch (imageError) { await conn.sendMessage(conn.user.id.split(':')[0] + "@s.whatsapp.net", { text: startMess }, { disappearingMessagesInChat: true, ephemeralExpiration: 100 }); }
                     } catch (error) {}
                 } catch (error) { exec(`pm2 restart ${process.env.PM2_NAME || 'session'}`); }
