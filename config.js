@@ -31,13 +31,53 @@ const config = {
     ANTI_LINK: 'true',
     WELCOME: 'false',
     GOODBYE: 'false',
-    WELCOME_MESSAGE: '*_@user joined the group, welcome! 🎉_*',
-    GOODBYE_MESSAGE: '*_@user has left the group, we will miss them! 👋_*',
+   WELCOME_MESSAGE: `
+╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  ✦ ʜᴇʏ, @user! 🦋
+┃
+┃  💗 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴏᴜʀ ᴄᴏᴍᴍᴜɴɪᴛʏ!
+┃
+┃  ✨ ʏᴏᴜʀ ᴘʀᴇsᴇɴᴄᴇ ᴍᴀᴋᴇs ᴜs
+┃     ᴇᴠᴇɴ ᴍᴏʀᴇ sᴘᴇᴄɪᴀʟ.
+┃
+┃  💎 ʙᴇ ᴋɪɴᴅ • sᴛᴀʏ ᴀᴄᴛɪᴠᴇ
+┃     & ᴇɴᴊᴏʏ ᴛʜᴇ ᴠɪʙᴇ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+   © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
+`,
+    GOODBYE_MESSAGE: `
+╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  🥀 ɢᴏᴏᴅʙʏᴇ, @user!
+┃
+┃  💔 ʏᴏᴜʀ ᴘʀᴇsᴇɴᴄᴇ ᴡɪʟʟ ʙᴇ
+┃     ᴍɪssᴇᴅ ɪɴ ᴛʜɪs ɢʀᴏᴜᴘ.
+┃
+┃  🦋 ᴡɪsʜɪɴɢ ʏᴏᴜ ᴀʟʟ ᴛʜᴇ ʙᴇsᴛ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+   © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
+`,
     ADMIN_ACTION: 'false',
     MODE: 'public',
     PREFIX: '.',
     ANTI_CALL: 'false',
-    REJECT_MSG: '*Call Rejected Automatically 📵*',
+    REJECT_MSG: `
+╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  📵 ᴄᴀʟʟ ʀᴇᴊᴇᴄᴛᴇᴅ!
+┃
+┃  ⚠️ ɪɴᴄᴏᴍɪɴɢ ᴄᴀʟʟ ᴡᴀs
+┃     ʀᴇᴊᴇᴄᴛᴇᴅ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ.
+┃
+┃  💎 ᴘʟᴇᴀsᴇ sᴇɴᴅ ᴀ ᴍᴇssᴀɢᴇ
+┃     ɪɴsᴛᴇᴀᴅ.
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+   © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
+`,
     READ_MESSAGE: 'false',
     AUTO_STATUS_SEEN: 'true',
     OWNER_REACT: 'false',
@@ -70,8 +110,8 @@ const config = {
     OWNER_NAME: '𝐀𝐇𝐌𝐄𝐃',
     OWNER_NUMBER: '923368414082',
     DEV: '923368414082',
-    IK_IMAGE_PATH: './lib/ahmed.jpg',
-    BOT_IMAGE: 'https://files.catbox.moe/ikozpv.jpg',
+    IK_IMAGE_PATH: './lib/ahmii.jpg',
+    BOT_IMAGE: 'https://files.catbox.moe/o7qrmz.jpg',
     
 
 
@@ -112,11 +152,51 @@ const config = {
         ADMIN_ACTION: 'false',
         
         // Message Templates
-        WELCOME_MESSAGE: '*_@user joined the group, welcome! 🎉_*',
-        GOODBYE_MESSAGE: '*_@user has left the group, we will miss them! 👋_*',
-        REJECT_MSG: '*Call Rejected Automatically 📵*',
+        WELCOME_MESSAGE: `
+╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  ✦ ʜᴇʏ, @user! 🦋
+┃
+┃  💗 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴏᴜʀ ᴄᴏᴍᴍᴜɴɪᴛʏ!
+┃
+┃  ✨ ʏᴏᴜʀ ᴘʀᴇsᴇɴᴄᴇ ᴍᴀᴋᴇs ᴜs
+┃     ᴇᴠᴇɴ ᴍᴏʀᴇ sᴘᴇᴄɪᴀʟ.
+┃
+┃  💎 ʙᴇ ᴋɪɴᴅ • sᴛᴀʏ ᴀᴄᴛɪᴠᴇ
+┃     & ᴇɴᴊᴏʏ ᴛʜᴇ ᴠɪʙᴇ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+   © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
+`,
+        GOODBYE_MESSAGE: `
+╭━━━〔 💎 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  🥀 ɢᴏᴏᴅʙʏᴇ, @user!
+┃
+┃  💔 ʏᴏᴜʀ ᴘʀᴇsᴇɴᴄᴇ ᴡɪʟʟ ʙᴇ
+┃     ᴍɪssᴇᴅ ɪɴ ᴛʜɪs ɢʀᴏᴜᴘ.
+┃
+┃  🦋 ᴡɪsʜɪɴɢ ʏᴏᴜ ᴀʟʟ ᴛʜᴇ ʙᴇsᴛ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+   © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
+`,
+        REJECT_MSG: `
+╭━━━〔 💎 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  📵 ᴄᴀʟʟ ʀᴇᴊᴇᴄᴛᴇᴅ!
+┃
+┃  ⚠️ ɪɴᴄᴏᴍɪɴɢ ᴄᴀʟʟ ᴡᴀs
+┃     ʀᴇᴊᴇᴄᴛᴇᴅ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ.
+┃
+┃  💎 ᴘʟᴇᴀsᴇ sᴇɴᴅ ᴀ ᴍᴇssᴀɢᴇ
+┃     ɪɴsᴛᴇᴀᴅ.
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+   © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
+`,
         // Bot Identity
-        VERSION: '1.0.0 Bᴇᴛᴀ',
+        VERSION: '1.1.0 Bᴇᴛᴀ',
         OWNER_NAME: '𝐀𝐇𝐌𝐄𝐃',
         OWNER_NUMBER: '923368414082',
         DEV: '923368414082',
@@ -125,7 +205,7 @@ const config = {
         MODE: 'public',
         PREFIX: '.',
         BOT_NAME: '𝐀𝐇𝐌𝐄𝐃-𝐌𝐃',
-        BOT_IMAGE: 'https://files.catbox.moe/ikozpv.jpg',
+        BOT_IMAGE: 'https://files.catbox.moe/o7qrmz.jpg',
         
         REACT_EMOJIS: ['😂', '❤️', '🔥', '👏', '😮', '😢', '🤣', '👍', '🎉', '🤔', '🙏', '😍', '😊', '🥰', '💕', '🤩', '✨', '😎', '🥳', '🙌'],
         OWNER_EMOJIS: ['❤️', '🔥', '👑', '⭐', '💎'],
