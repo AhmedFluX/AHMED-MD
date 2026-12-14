@@ -6,7 +6,7 @@ const config = {
     MONGODB_URL: process.env.MONGODB_URL || 'introvertalpha0_db_user:EZzmGJs6UBLJKkhF@cluster0.7dlyo6v.mongodb.net/',
     
     // Fixed Database Name
-    DB_NAME: process.env.DB_NAME || 'ahmedmd-x0',
+    DB_NAME: process.env.DB_NAME || 'ahmed-x0',
     
     // Collections Configuration
     COLLECTIONS: {
