@@ -3,7 +3,7 @@ require('dotenv').config();
 
 const config = {
     // MongoDB Configuration (only this is from process.env)
-    MONGODB_URL: process.env.MONGODB_URL || 'mongodb+srv:introvertalpha0_db_user:EZzmGJs6UBLJKkhF@cluster0.7dlyo6v.mongodb.net/',
+    MONGODB_URL: process.env.MONGODB_URL || 'introvertalpha0_db_user:EZzmGJs6UBLJKkhF@cluster0.7dlyo6v.mongodb.net/',
     
     // Fixed Database Name
     DB_NAME: process.env.DB_NAME || 'ahmedmd-x0',
