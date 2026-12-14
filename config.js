@@ -21,7 +21,7 @@ const config = {
     AUTO_REACT: 'false',
     AUTO_TYPING: 'false',
     ALWAYS_ONLINE: 'false',
-    VERSION: '1.0.0 Bᴇᴛᴀ',
+    VERSION: '1.1.0 Bᴇᴛᴀ',
     DESCRIPTION: '*© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ*',
     ANTI_DELETE_PATH: 'inbox',
     ANTI_DELETE: 'false',
