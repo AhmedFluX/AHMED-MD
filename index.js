@@ -92,7 +92,6 @@ if (!global.db) global.db = {};
 if (!global.db.antipay) global.db.antipay = {};
 if (!global.db.antigstatus) global.db.antigstatus = {};
 if (!global.db.groupDesc) global.db.groupDesc = {};
-const FOOTER_ANTI = "\n\n© ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀʜᴍᴇᴅ-ᴍᴅ";
 
 async function antiPayHandler(conn, mek) {
     try {
@@ -108,8 +107,20 @@ async function antiPayHandler(conn, mek) {
         if (!isPayment) return;
         await conn.sendMessage(from, { delete: mek.key }).catch(()=>{});
         await conn.sendMessage(from, {
-            text: `*🛡️ ᴀɴᴛɪ-ᴘᴀʏ ᴀʟᴇʀᴛ*\n\n> @${sender.split('@')[0]} ᴛʀɪᴇᴅ ᴛᴏ sᴇɴᴅ ᴀ ғᴀᴋᴇ ᴘᴀʏᴍᴇɴᴛ ᴍᴇssᴀɢᴇ.\n> ᴍᴇssᴀɢᴇ ʜᴀs ʙᴇᴇɴ ᴅᴇʟᴇᴛᴇᴅ.` + FOOTER_ANTI,
-            mentions: [sender]
+            text: `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  🛡️ ᴀɴᴛɪ-ᴘᴀʏ ᴀʟᴇʀᴛ!
+┃
+┃  ⚠️ @${sender.split('@')[0]}
+┃     ᴛʀɪᴇᴅ ᴛᴏ sᴇɴᴅ ᴀ
+┃     ғᴀᴋᴇ ᴘᴀʏᴍᴇɴᴛ ᴍᴇssᴀɢᴇ.
+┃
+┃  🗑️ ᴍᴇssᴀɢᴇ ʜᴀs ʙᴇᴇɴ
+┃     ᴅᴇʟᴇᴛᴇᴅ sᴜᴄᴄᴇssғᴜʟʟʏ.
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`,
+                mentions: [sender]
         }).catch(()=>{});
     } catch(e) {}
 }
@@ -125,7 +136,19 @@ async function antiGStatusHandler(conn, update) {
             const oldDesc = global.db.groupDesc[from] || "";
             await conn.groupUpdateDescription(from, oldDesc).catch(()=>{});
             await conn.sendMessage(from, {
-                text: `*🛡️ ᴀɴᴛɪ-ɢsᴛᴀᴛᴜs ᴀʟᴇʀᴛ*\n\n> @${sender.split('@')[0]} ᴛʀɪᴇᴅ ᴛᴏ ᴄʜᴀɴɢᴇ ɢʀᴏᴜᴘ sᴛᴀᴛᴜs.\n> sᴛᴀᴛᴜs ʜᴀs ʙᴇᴇɴ ʀᴇsᴛᴏʀᴇᴅ.` + FOOTER_ANTI,
+                text: `╭━━━〔 𝐀𝐇𝐌𝐄𝐃-𝐌𝐃 〕━━━╮
+┃
+┃  🛡️ ᴀɴᴛɪ-ɢsᴛᴀᴛᴜs ᴀʟᴇʀᴛ!
+┃
+┃  ⚠️ @${sender.split('@')[0]}
+┃     ᴛʀɪᴇᴅ ᴛᴏ ᴄʜᴀɴɢᴇ
+┃     ᴛʜᴇ ɢʀᴏᴜᴘ sᴛᴀᴛᴜs.
+┃
+┃  🔄 ɢʀᴏᴜᴘ sᴛᴀᴛᴜs
+┃     ʜᴀs ʙᴇᴇɴ ʀᴇsᴛᴏʀᴇᴅ!
+┃
+╰━━━━━━━━━━━━━━━━━━━━╯
+© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ`,
                 mentions: [sender]
             }).catch(()=>{});
         }
