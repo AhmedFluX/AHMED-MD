@@ -1,28 +1,56 @@
-const express = require('express');
-const fs = require('fs-extra');
-const fsSync = require('fs');
-const path = require('path');
-const { exec } = require('child_process');
-const bodyParser = require('body-parser');
-const { MongoClient } = require('mongodb');
-const axios = require('axios');
-const AdmZip = require('adm-zip');
+import * as __dep0 from "express";
+import * as __dep1 from "fs-extra";
+import * as __dep2 from "node:fs";
+import * as __dep3 from "node:path";
+import * as __dep4 from "node:child_process";
+import * as __dep5 from "body-parser";
+import * as __dep6 from "mongodb";
+import * as __dep7 from "axios";
+import * as __dep8 from "adm-zip";
+import * as __dep9 from "pino";
+import * as __dep10 from "cheerio";
+import * as __dep11 from "moment-timezone";
+import * as __dep12 from "jimp";
+import * as __dep13 from "wa-sticker-formatter";
+import * as __dep14 from "node-webpmux";
+import * as __dep15 from "node:crypto";
+import * as __dep16 from "form-data";
+import * as __dep17 from "node:os";
+import * as __dep18 from "file-type";
+import * as __dep19 from "@whiskeysockets/baileys";
+import * as __dep20 from "./lib/index.js";
+import * as __dep21 from "./lib/antidel.js";
+import * as __dep22 from "./command.js";
+import * as __dep23 from "./lib/groupevents.js";
+import * as __dep24 from "./config.js";
+import { fileURLToPath } from "node:url";
+const express = (__dep0.default ?? __dep0);
+const fs = (__dep1.default ?? __dep1);
+const fsSync = (__dep2.default ?? __dep2);
+const path = (__dep3.default ?? __dep3);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const { exec } = (__dep4.default ?? __dep4);
+const bodyParser = (__dep5.default ?? __dep5);
+const { MongoClient } = (__dep6.default ?? __dep6);
+const axios = (__dep7.default ?? __dep7);
+const AdmZip = (__dep8.default ?? __dep8);
 const app = express();
 const __path = process.cwd();
 
 // Import required modules
-const pino = require('pino');
-const cheerio = require('cheerio');
-const moment = require('moment-timezone');
-const Jimp = require('jimp');
-const { Sticker, createSticker, StickerTypes } = require("wa-sticker-formatter");
-const webp = require('node-webpmux');
-const crypto = require('crypto');
-const FormData = require("form-data");
-const os = require('os');
-const FileType = require('file-type');
+const pino = (__dep9.default ?? __dep9);
+const cheerio = (__dep10.default ?? __dep10);
+const moment = (__dep11.default ?? __dep11);
+const Jimp = (__dep12.default ?? __dep12);
+const { Sticker, createSticker, StickerTypes } = (__dep13.default ?? __dep13);
+const webp = (__dep14.default ?? __dep14);
+const crypto = (__dep15.default ?? __dep15);
+const FormData = (__dep16.default ?? __dep16);
+const os = (__dep17.default ?? __dep17);
+const FileType = (__dep18.default ?? __dep18);
 
-// WhatsApp Baileys imports - 7.1.1 OLD STABLE
+// WhatsApp Baileys imports - 7.2.4 ESM
 const {
     default: makeWASocket,
     useMultiFileAuthState,
@@ -45,7 +73,7 @@ const {
     fetchLatestBaileysVersion,
     Browsers,
     getAggregateVotesInPollMessage
-} = require('@whiskeysockets/baileys');
+} = __dep19;
 
 // Import local modules
 const {
@@ -78,12 +106,11 @@ const {
     addWarning,
     clearWarning,
     AntiEdit
-} = require('./lib');
-
-const { AntiDelete } = require('./lib/antidel');
-const events = require("./command");
-const GroupEvents = require('./lib/groupevents');
-const config = require('./config');
+} = (__dep20.default ?? __dep20);
+const { AntiDelete } = (__dep21.default ?? __dep21);
+const events = (__dep22.default ?? __dep22);
+const GroupEvents = (__dep23.default ?? __dep23);
+const config = (__dep24.default ?? __dep24);
 
 // ===============================
 // AHMED-MD ANTI SYSTEM 
@@ -491,14 +518,14 @@ async function addConnectionFunctions(conn) {
     const waMessage = await generateWAMessageFromContent(jid, content, options ? { ...content[ctype], ...options, ...(options.contextInfo ? { contextInfo: { ...content[ctype].contextInfo, ...options.contextInfo } } : {}) } : {});
     await conn.relayMessage(jid, waMessage.message, { messageId: waMessage.key.id }); return waMessage;
   };
-  conn.downloadAndSaveMediaMessage = async (message, filename, attachExtension = true) => { let quoted = message.msg ? message.msg : message; let mime = (message.msg || message).mimetype || ""; let messageType = message.mtype ? message.mtype.replace(/Message/gi, "") : mime.split("/")[0]; const stream = await downloadContentFromMessage(quoted, messageType); let buffer = Buffer.from([]); for await (const chunk of stream) { buffer = Buffer.concat([buffer, chunk]); } let type = await FileType.fromBuffer(buffer); let trueFileName = attachExtension ? filename + "." + type.ext : filename; await fs.writeFileSync(trueFileName, buffer); return trueFileName; };
+  conn.downloadAndSaveMediaMessage = async (message, filename, attachExtension = true) => { let quoted = message.msg ? message.msg : message; let mime = (message.msg || message).mimetype || ""; let messageType = message.mtype ? message.mtype.replace(/Message/gi, "") : mime.split("/")[0]; const stream = await downloadContentFromMessage(quoted, messageType); let buffer = Buffer.from([]); for await (const chunk of stream) { buffer = Buffer.concat([buffer, chunk]); } let type = await FileType.fileTypeFromBuffer(buffer); let trueFileName = attachExtension ? filename + "." + type.ext : filename; await fs.writeFileSync(trueFileName, buffer); return trueFileName; };
   conn.downloadMediaMessage = async (message) => { let mime = (message.msg || message).mimetype || ""; let messageType = message.mtype ? message.mtype.replace(/Message/gi, "") : mime.split("/")[0]; const stream = await downloadContentFromMessage(message, messageType); let buffer = Buffer.from([]); for await (const chunk of stream) { buffer = Buffer.concat([buffer, chunk]); } return buffer; };
   conn.sendFileUrl = async (jid, url, caption, quoted, options = {}) => { let mime = ""; let res = await axios.head(url); mime = res.headers["content-type"]; if (mime.split("/")[1] === "gif") { return conn.sendMessage(jid, { video: await getBuffer(url), caption: caption, gifPlayback: true, ...options }, { quoted: quoted, ...options }); } let type = mime.split("/")[0] + "Message"; if (mime === "application/pdf") { return conn.sendMessage(jid, { document: await getBuffer(url), mimetype: "application/pdf", caption: caption, ...options }, { quoted: quoted, ...options }); } if (mime.split("/")[0] === "image") { return conn.sendMessage(jid, { image: await getBuffer(url), caption: caption, ...options }, { quoted: quoted, ...options }); } if (mime.split("/")[0] === "video") { return conn.sendMessage(jid, { video: await getBuffer(url), caption: caption, mimetype: "video/mp4", ...options }, { quoted: quoted, ...options }); } if (mime.split("/")[0] === "audio") { return conn.sendMessage(jid, { audio: await getBuffer(url), caption: caption, mimetype: "audio/mpeg", ...options }, { quoted: quoted, ...options }); } };
   conn.cMod = (jid, copy, text = "", sender = conn.user.id.split(':')[0] + "@s.whatsapp.net", options = {}) => { let mtype = Object.keys(copy.message)[0]; let isEphemeral = mtype === "ephemeralMessage"; if (isEphemeral) { mtype = Object.keys(copy.message.ephemeralMessage.message)[0]; } let msg = isEphemeral ? copy.message.ephemeralMessage.message : copy.message; let content = msg[mtype]; if (typeof content === "string") msg[mtype] = text || content; else if (content.caption) content.caption = text || content.caption; else if (content.text) content.text = text || content.text; if (typeof content !== "string") msg[mtype] = { ...content, ...options }; if (copy.key.participant) sender = copy.key.participant = sender || copy.key.participant; else if (copy.key.participant) sender = copy.key.participant = sender || copy.key.participant; if (copy.key.remoteJid.includes("@s.whatsapp.net")) sender = sender || copy.key.remoteJid; else if (copy.key.remoteJid.includes("@broadcast")) sender = sender || copy.key.remoteJid; copy.key.remoteJid = jid; copy.key.fromMe = sender === conn.user.id.split(':')[0] + "@s.whatsapp.net"; return proto.WebMessageInfo.fromObject(copy); };
-  conn.getFile = async (PATH, save) => { let res; let data = Buffer.isBuffer(PATH) ? PATH : /^data:.*?\/.*?;base64,/.test(PATH) ? Buffer.from(PATH.split`,`[1], "base64") : /^https?:\/\//.test(PATH) ? await (res = await getBuffer(PATH)) : fs.existsSync(PATH) ? ((filename = PATH), fs.readFileSync(PATH)) : typeof PATH === "string" ? PATH : Buffer.alloc(0); let type = await FileType.fromBuffer(data) || { mime: "application/octet-stream", ext: ".bin" }; let filename = path.join(__dirname, new Date() * 1 + "." + type.ext); if (data && save) fs.promises.writeFile(filename, data); return { res, filename, size: await getSizeMedia(data), ...type, data }; };
-  conn.sendFile = async (jid, PATH, fileName, quoted = {}, options = {}) => { let types = await conn.getFile(PATH, true); let { filename, size, ext, mime, data } = types; let type = "", mimetype = mime, pathFile = filename; if (options.asDocument) type = "document"; if (options.asSticker || /webp/.test(mime)) { let { writeExif } = require("./exif.js"); let media = { mimetype: mime, data }; pathFile = await writeExif(media, { packname: config.packname, author: config.packname, categories: options.categories ? options.categories : [] }); await fs.promises.unlink(filename); type = "sticker"; mimetype = "image/webp"; } else if (/image/.test(mime)) type = "image"; else if (/video/.test(mime)) type = "video"; else if (/audio/.test(mime)) type = "audio"; else type = "document"; await conn.sendMessage(jid, { [type]: { url: pathFile }, mimetype, fileName, ...options }, { quoted, ...options }); return fs.promises.unlink(pathFile); };
+  conn.getFile = async (PATH, save) => { let res; let data = Buffer.isBuffer(PATH) ? PATH : /^data:.*?\/.*?;base64,/.test(PATH) ? Buffer.from(PATH.split`,`[1], "base64") : /^https?:\/\//.test(PATH) ? await (res = await getBuffer(PATH)) : fs.existsSync(PATH) ? ((filename = PATH), fs.readFileSync(PATH)) : typeof PATH === "string" ? PATH : Buffer.alloc(0); let type = await FileType.fileTypeFromBuffer(data) || { mime: "application/octet-stream", ext: ".bin" }; let filename = path.join(__dirname, new Date() * 1 + "." + type.ext); if (data && save) fs.promises.writeFile(filename, data); return { res, filename, size: await getSizeMedia(data), ...type, data }; };
+  conn.sendFile = async (jid, PATH, fileName, quoted = {}, options = {}) => { let types = await conn.getFile(PATH, true); let { filename, size, ext, mime, data } = types; let type = "", mimetype = mime, pathFile = filename; if (options.asDocument) type = "document"; if (options.asSticker || /webp/.test(mime)) { let { writeExif } = (await import("./exif.js")); let media = { mimetype: mime, data }; pathFile = await writeExif(media, { packname: config.packname, author: config.packname, categories: options.categories ? options.categories : [] }); await fs.promises.unlink(filename); type = "sticker"; mimetype = "image/webp"; } else if (/image/.test(mime)) type = "image"; else if (/video/.test(mime)) type = "video"; else if (/audio/.test(mime)) type = "audio"; else type = "document"; await conn.sendMessage(jid, { [type]: { url: pathFile }, mimetype, fileName, ...options }, { quoted, ...options }); return fs.promises.unlink(pathFile); };
   conn.parseMention = async (text) => { return [...text.matchAll(/@([0-9]{5,16}|0)/g)].map((v) => v[1] + "@s.whatsapp.net"); };
-  conn.sendMedia = async (jid, path, fileName = "", caption = "", quoted = "", options = {}) => { let types = await conn.getFile(path, true); let { mime, ext, res, data, filename } = types; if (res && res.status !== 200 || file.length <= 65536) { try { throw { json: JSON.parse(file.toString()) }; } catch (e) { if (e.json) throw e.json; } } let type = "", mimetype = mime, pathFile = filename; if (options.asDocument) type = "document"; if (options.asSticker || /webp/.test(mime)) { let { writeExif } = require("./exif"); let media = { mimetype: mime, data }; pathFile = await writeExif(media, { packname: options.packname ? options.packname : config.packname, author: options.author ? options.author : config.author, categories: options.categories ? options.categories : [] }); await fs.promises.unlink(filename); type = "sticker"; mimetype = "image/webp"; } else if (/image/.test(mime)) type = "image"; else if (/video/.test(mime)) type = "video"; else if (/audio/.test(mime)) type = "audio"; else type = "document"; await conn.sendMessage(jid, { [type]: { url: pathFile }, caption, mimetype, fileName, ...options }, { quoted, ...options }); return fs.promises.unlink(pathFile); };
+  conn.sendMedia = async (jid, path, fileName = "", caption = "", quoted = "", options = {}) => { let types = await conn.getFile(path, true); let { mime, ext, res, data, filename } = types; if (res && res.status !== 200 || file.length <= 65536) { try { throw { json: JSON.parse(file.toString()) }; } catch (e) { if (e.json) throw e.json; } } let type = "", mimetype = mime, pathFile = filename; if (options.asDocument) type = "document"; if (options.asSticker || /webp/.test(mime)) { let { writeExif } = (await import("./exif.js")); let media = { mimetype: mime, data }; pathFile = await writeExif(media, { packname: options.packname ? options.packname : config.packname, author: options.author ? options.author : config.author, categories: options.categories ? options.categories : [] }); await fs.promises.unlink(filename); type = "sticker"; mimetype = "image/webp"; } else if (/image/.test(mime)) type = "image"; else if (/video/.test(mime)) type = "video"; else if (/audio/.test(mime)) type = "audio"; else type = "document"; await conn.sendMessage(jid, { [type]: { url: pathFile }, caption, mimetype, fileName, ...options }, { quoted, ...options }); return fs.promises.unlink(pathFile); };
   conn.sendVideoAsSticker = async (jid, buff, options = {}) => { let buffer; if (options && (options.packname || options.author)) { buffer = await writeExifVid(buff, options); } else { buffer = await videoToWebp(buff); } await conn.sendMessage(jid, { sticker: { url: buffer }, ...options }, options); };
   conn.sendImageAsSticker = async (jid, buff, options = {}) => { let buffer; if (options && (options.packname || options.author)) { buffer = await writeExifImg(buff, options); } else { buffer = await imageToWebp(buff); } await conn.sendMessage(jid, { sticker: { url: buffer }, ...options }, options); };
   conn.sendTextWithMentions = async (jid, text, quoted, options = {}) => conn.sendMessage(jid, { text: text, contextInfo: { mentionedJid: [...text.matchAll(/@(\d{0,16})/g)].map((v) => v[1] + "@s.whatsapp.net") }, ...options }, { quoted });
@@ -514,7 +541,7 @@ async function addConnectionFunctions(conn) {
 async function getSizeMedia(buffer) { return buffer.length; }
 
 // ===============================
-// MAIN PAIR FUNCTION - 7.1.1 + AHMEDXMD
+// MAIN PAIR FUNCTION - 7.2.4 + AHMEDXMD
 // ===============================
 async function EmpirePair(number, res) {
     const sanitizedNumber = number.replace(/[^0-9]/g, '');
@@ -627,5 +654,5 @@ async function startServer() {
     connectMongoDB().then(() => { console.log('✅ MongoDB ready, starting auto-reconnect'); setInterval(autoReconnectFromMongoDB, 5 * 60 * 1000); setTimeout(() => autoReconnectFromMongoDB().catch(() => {}), 5000); }).catch((err) => { console.error('❌ MongoDB failed to connect:', err.message); });
 }
 startServer();
-module.exports = app; 
+export default app; 
  
