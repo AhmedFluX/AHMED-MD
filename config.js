@@ -1,5 +1,5 @@
 // config.js - Centralized configuration 
-require('dotenv').config();
+import 'dotenv/config';
 
 const config = {
     // MongoDB Configuration (only this is from process.env)
@@ -21,7 +21,7 @@ const config = {
     AUTO_REACT: 'false',
     AUTO_TYPING: 'false',
     ALWAYS_ONLINE: 'false',
-    VERSION: '1.1.0 Bᴇᴛᴀ',
+    VERSION: '1.3.0 Bᴇᴛᴀ',
     DESCRIPTION: '*© 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ*',
     ANTI_DELETE_PATH: 'inbox',
     ANTI_DELETE: 'false',
@@ -144,7 +144,7 @@ const config = {
         ANTI_EDIT: 'false',
         ANTI_EDIT_PATH: 'inbox',
         ANTI_CALL: 'false',
-        ANTI_LINK: 'true',
+        ANTI_LINK: 'false',
         
         // Group Events
         WELCOME: 'false',
@@ -196,7 +196,7 @@ const config = {
    © 𝐏oᴡᴇʀᴇᴅ 𝐁ʏ 𝐀нᴍᴇᴅ
 `,
         // Bot Identity
-        VERSION: '1.1.0 Bᴇᴛᴀ',
+        VERSION: '1.3.0 Bᴇᴛᴀ',
         OWNER_NAME: '𝐀𝐇𝐌𝐄𝐃',
         OWNER_NUMBER: '923368414082',
         DEV: '923368414082',
@@ -218,4 +218,4 @@ const config = {
     }
 };
 
-module.exports = config;
+export default config;
