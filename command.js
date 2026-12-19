@@ -12,10 +12,5 @@ function cmd(info, func) {
     commands.push(data);
     return data;
 }
-module.exports = {
-    cmd,
-    AddCommand:cmd,
-    Function:cmd,
-    Module:cmd,
-    commands,
-};
+export { cmd, cmd as AddCommand, cmd as Function, cmd as Module, commands };
+export default { cmd, AddCommand: cmd, Function: cmd, Module: cmd, commands };;
